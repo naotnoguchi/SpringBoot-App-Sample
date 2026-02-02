@@ -1,0 +1,5 @@
+INSERT INTO question_categories (category_name, sort_number, created_date, last_modified_date) VALUES ('起業', 1, now(), now()), ('転職', 2, now(), now());
+INSERT INTO question_sub_categories (category_id, sub_category_name, sort_number, created_date, last_modified_date) VALUES (1, 'アイデア', 1, now(), now()), (1, '資金', 2, now(), now()), (2, 'スキル', 1, now(), now()), (2, '年収', 2, now(), now());
+INSERT INTO skill_categories (category_name, sort_number, created_date, last_modified_date) VALUES ('ビジネス', 1, now(), now()), ('プログラミング', 2, now(), now());
+INSERT INTO skill_sub_categories (category_id, sub_category_name, sort_number, created_date, last_modified_date) VALUES (1, '新規事業立案', 1, now(), now()), (1, '営業', 2, now(), now()), (2, 'Java', 1, now(), now()), (2, 'Python', 2, now(), now());
+INSERT INTO skills (sub_category_id, skill_name, sort_number, created_date, last_modified_date) VALUES (1, '企画', 1, now(), now()), (1, '資料作成', 2, now(), now()), (1, 'プレゼン', 3, now(), now()), (2, 'テレアポ', 1, now(), now()), (2, '飛び込み', 2, now(), now()), (3, 'Java', 1, now(), now());

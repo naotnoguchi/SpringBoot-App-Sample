@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: password
+  sql:
+    init:
+      schema-locations: classpath:schema.sql
+      #mode: always
+      data-locations: classpath:data.sql
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://np01-dev.jp.auth0.com/
+#        opaque-token:
+#          introspection-uri: https://np01-dev.jp.auth0.com/
+#          client-id: 0dG7KHGLsY0C1f09PfOG3dAQNxhS6JiW
+#          client-secret: jq8IxQ0RGSqb0nGjWnN95SkNen-vCBh6iKZykw0mGVB-5HNTb-nz3XMzk3XhnInn
+#auth0:
+#  audience: kotlin-jwts
+#okta:
+#  oauth2:
+#    # Replace with the domain of your Auth0 tenant.
+#    issuer: https://np01-dev.jp.auth0.com/
+#    # Replace with the API Identifier for your Auth0 API.
+#    audience: kotlin-jwts
+#    client-id: 0dG7KHGLsY0C1f09PfOG3dAQNxhS6JiW
+#    client-secret: jq8IxQ0RGSqb0nGjWnN95SkNen-vCBh6iKZykw0mGVB-5HNTb-nz3XMzk3XhnInn
+logging:
+  level:
+    root: DEBUG
+    com:
+      jp:
+        naotnoguchi:
+          np01:
+            LoggingInterceptor: DEBUG

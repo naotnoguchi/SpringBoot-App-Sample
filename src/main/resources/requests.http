@@ -1,0 +1,64 @@
+### Get Access Token
+POST https://np01-dev.jp.auth0.com/oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "client_credentials",
+  "client_id": "0dG7KHGLsY0C1f09PfOG3dAQNxhS6JiW",
+  "client_secret": "jq8IxQ0RGSqb0nGjWnN95SkNen-vCBh6iKZykw0mGVB-5HNTb-nz3XMzk3XhnInn",
+  "audience": "kotlin-jwts"
+}
+
+### Get users
+GET http://localhost:8080/users/me
+Content-Type: application/json
+authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IndkUmItZGJtcEJJTjkxWDdmaGFyciJ9.eyJpc3MiOiJodHRwczovL25wMDEtZGV2LmpwLmF1dGgwLmNvbS8iLCJzdWIiOiIwZEc3S0hHTHNZMEMxZjA5UGZPRzNkQVFOeGhTNkppV0BjbGllbnRzIiwiYXVkIjoia290bGluLWp3dHMiLCJpYXQiOjE3MjQ0NDk5MDMsImV4cCI6MTcyNDUzNjMwMywiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiMGRHN0tIR0xzWTBDMWYwOVBmT0czZEFRTnhoUzZKaVcifQ.yyTMW3T20fcHM_1Ln5YvY0r93Yq3npuG8suwzHXi8PRvLXQe-YG77PkArrGTENMJccFTJZPcvhWkWdwHDe9HsLJnwyPu7v3QOuVbXpAGrktrVjIIpkM1vKx-3qMNhSx9F9uZc1G13Am2oXyps_xtKf0_1aE-oMNB0XEtcl6W0y91DC-XI-t9BYwrJgOf1QfNUVXgk_LuK17LX0wdteBm6HLWHDcuGS-WtvwqCRwyySOxAORz5GiDFFqzFjPMmpbVKXWGX93OTomwS1b29HBw1cyC-GturnOYlZicOSNWnJn7QbLdfoFtEDR6YrXF9uuXgWBggVVQtezbgAcX0cX4wA
+
+### Post user
+POST http://localhost:8080/users/
+Content-Type: application/json
+
+{
+  "email": "naotnoguchi@gmail.com",
+  "name": "佐藤四郎"
+}
+
+### PATCH user
+PATCH http://localhost:8080/users/
+Content-Type: application/json
+
+{
+  "id": "30d5025f-da53-46e5-bd8d-9d9f135973a9",
+  "email": "taroyamada@gmail.com",
+  "name": "山田太郎"
+}
+
+### Get question_categories
+GET http://localhost:8080/question-categories/
+//authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IndkUmItZGJtcEJJTjkxWDdmaGFyciJ9.eyJpc3MiOiJodHRwczovL25wMDEtZGV2LmpwLmF1dGgwLmNvbS8iLCJzdWIiOiIwZEc3S0hHTHNZMEMxZjA5UGZPRzNkQVFOeGhTNkppV0BjbGllbnRzIiwiYXVkIjoia290bGluLWp3dHMiLCJpYXQiOjE3MTQ3MTQ2NjAsImV4cCI6MTcxNDgwMTA2MCwiZ3R5IjoiY2xpZW50LWNyZWRlbnRpYWxzIiwiYXpwIjoiMGRHN0tIR0xzWTBDMWYwOVBmT0czZEFRTnhoUzZKaVcifQ.F2Jgi2YF4ZmZITOzuHf78LG4jqi-f5R5btcOvzi8hWJdj7VR-h3Eh1YAzdMxn4mEO3gX90gIxue2xLBvzI7YUxXQZiPuQC8498C1PA8lNs1Yh5-Ghjc1R9ODNGVMwrYakg95_RLBq_NK6pUsjVAu49maWxYXlGjlG-Bjdh9i961dUQ6jFhsVSV6HGA5fqof6A4jD08zar5HfKmBjRBqr9jXner9e2rRPEjxOIItEGk7P6kOCRMCwTDxbBVcuoipPqlTpCdYopKRw616q6hX9P3oYqDHX6TCxZo1LmLv0zqSsuoWKWX0c-1IUausRgYPyYQ7wbg8NzybJpRZ05EAS6Q
+
+### Get questions
+GET http://localhost:8080/questions/
+
+### Post questions
+POST http://localhost:8080/questions/
+Content-Type: application/json
+
+{
+  "title": "お金を貸してください",
+  "description": "起業について悩んでいます。解決策を教えてください。",
+  "createUserId": "062f51f1-0d23-45ed-9c00-20b9a4fced74",
+  "questionCategoryId": "f2db5963-ad23-4388-9b53-fb01b2dcefac"
+}
+
+### Get answers by question_id
+GET http://localhost:8080/questions/2/answers
+
+### Post answers to question_id
+POST http://localhost:8080/questions/2/answers
+Content-Type: application/json
+
+{
+  "userId": "062f51f1-0d23-45ed-9c00-20b9a4fced74",
+  "description": "よろしくお願いします。２"
+}
